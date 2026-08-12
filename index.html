@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GemasElectro - Toko Elektronik</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#fff5fb;
+    color:#333;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+.hidden{
+    display:none !important;
+}
+
+/* ================= LOGIN ================= */
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff69b4,#ffd6eb);
+    padding:20px;
+}
+
+.login-box{
+    width:100%;
+    max-width:400px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px #0002;
+    text-align:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#ff4fa3;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    margin-bottom:20px;
+    color:#777;
+}
+
+.login-box input,
+.login-box select{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+}
+
+.btn{
+    padding:12px 18px;
+    border-radius:12px;
+    background:#ff4fa3;
+    color:white;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#e83b91;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    background:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px #0001;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+nav h2{
+    color:#ff4fa3;
+}
+
+.nav-buttons button{
+    margin-left:5px;
+    padding:9px 12px;
+    border-radius:10px;
+    background:#ffe1f0;
+    color:#d52b7e;
+    font-weight:bold;
+}
+
+.cart-count{
+    background:#ff4fa3;
+    color:white;
+    padding:2px 7px;
+    border-radius:20px;
+}
+
+/* ================= PAGE ================= */
+.page{
+    padding:25px 5%;
+}
+
+.hero{
+    background:linear-gradient(135deg,#ff69b4,#ffb6d9);
+    color:white;
+    padding:30px;
+    border-radius:25px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    margin-bottom:8px;
+}
+
+/* ================= PRODUCT ================= */
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.product-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #0001;
+    padding-bottom:15px;
+}
+
+.product-card img,
+.product-card video{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-info h3{
+    color:#333;
+    margin-bottom:7px;
+}
+
+.price{
+    color:#ff3d99;
+    font-weight:bold;
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.product-info .btn{
+    width:100%;
+}
+
+/* ================= CART ================= */
+.cart-box,
+.admin-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 20px #0001;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+.qty button{
+    width:30px;
+    height:30px;
+    border-radius:8px;
+    background:#ffd6eb;
+}
+
+.total{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff3d99;
+    margin:20px 0;
+}
+
+/* ================= PAYMENT ================= */
+.payment-box{
+    margin-top:20px;
+}
+
+.payment-box label{
+    display:block;
+    padding:12px;
+    background:#fff0f7;
+    margin:8px 0;
+    border-radius:10px;
+}
+
+.payment-box input{
+    margin-right:8px;
+}
+
+/* ================= ADMIN ================= */
+.admin-form{
+    display:grid;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.admin-form input{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.admin-product{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    background:#fff0f7;
+    margin:8px 0;
+    border-radius:10px;
+}
+
+.delete-btn{
+    background:#ff5c75;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:600px){
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .nav-buttons{
+        text-align:center;
+    }
+
+    .cart-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="loginPage">
+
+    <div class="login-box">
+        <div class="logo">💗 GemasElectro</div>
+        <p>Toko Elektronik Lucu & Kekinian</p>
+
+        <input type="text" id="username" placeholder="Username">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <select id="role">
+            <option value="customer">Customer</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button class="btn" style="width:100%;margin-top:10px"
+                onclick="login()">
+            🔐 Masuk
+        </button>
+
+        <p style="margin-top:15px;font-size:13px">
+            Customer: customer / 12345<br>
+            Admin: admin / admin123
+        </p>
+    </div>
+
+</section>
+
+
+<!-- ================= CUSTOMER ================= -->
+<section id="customerPage" class="hidden">
+
+<nav>
+    <h2>💗 GemasElectro</h2>
+
+    <div class="nav-buttons">
+        <button onclick="showCustomer()">🏠 Produk</button>
+        <button onclick="showCart()">
+            🛒 Keranjang
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button onclick="logout()">🚪 Keluar</button>
+    </div>
+</nav>
+
+<div class="page" id="customerContent">
+
+    <div class="hero">
+        <h1>✨ Selamat Datang di GemasElectro!</h1>
+        <p>Temukan elektronik favoritmu dengan mudah 💕</p>
+    </div>
+
+    <h2 style="margin-bottom:20px">📦 Produk Elektronik</h2>
+
+    <div class="product-grid" id="productList"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= ADMIN ================= -->
+<section id="adminPage" class="hidden">
+
+<nav>
+    <h2>👑 Admin GemasElectro</h2>
+
+    <div class="nav-buttons">
+        <button onclick="showAdmin()">📦 Produk</button>
+        <button onclick="logout()">🚪 Keluar</button>
+    </div>
+</nav>
+
+<div class="page">
+
+    <div class="hero">
+        <h1>✨ Dashboard Admin</h1>
+        <p>Kelola produk GemasElectro di sini.</p>
+    </div>
+
+    <div class="admin-box">
+
+        <h2>➕ Tambahkan Produk</h2>
+
+        <div class="admin-form">
+
+            <input type="text"
+                   id="newName"
+                   placeholder="Nama produk">
+
+            <input type="number"
+                   id="newPrice"
+                   placeholder="Harga produk">
+
+            <input type="text"
+                   id="newImage"
+                   placeholder="Nama/link foto produk">
+
+            <input type="text"
+                   id="newVideo"
+                   placeholder="Nama/link video produk">
+
+            <button class="btn" onclick="addProduct()">
+                ➕ Tambahkan Produk
+            </button>
+
+        </div>
+
+        <h2>📋 Daftar Produk</h2>
+
+        <div id="adminProductList"></div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =====================================================
+   DATA PRODUK
+===================================================== */
+
+let products = [
+    {
+        id:1,
+        name:"Headset Bluetooth",
+        price:150000,
+        image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+        video:"video/headset.mp4"
+    },
+    {
+        id:2,
+        name:"Smartwatch Pink",
+        price:250000,
+        image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
+        video:"video/smartwatch.mp4"
+    },
+    {
+        id:3,
+        name:"Speaker Bluetooth",
+        price:200000,
+        image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+        video:"video/speaker.mp4"
+    },
+    {
+        id:4,
+        name:"Kamera Digital",
+        price:850000,
+        image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600",
+        video:"video/kamera.mp4"
+    }
+];
+
+let cart = [];
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function login(){
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value.trim();
+
+    const role =
+        document.getElementById("role").value;
+
+    if(username === "" || password === ""){
+        alert("⚠️ Username dan password harus diisi!");
+        return;
+    }
+
+    if(role === "customer"){
+
+        if(username === "customer" && password === "12345"){
+
+            document.getElementById("loginPage")
+                .classList.add("hidden");
+
+            document.getElementById("customerPage")
+                .classList.remove("hidden");
+
+            showCustomer();
+
+        }else{
+            alert("❌ Username/password customer salah!");
+        }
+
+    }else{
+
+        if(username === "admin" && password === "admin123"){
+
+            document.getElementById("loginPage")
+                .classList.add("hidden");
+
+            document.getElementById("adminPage")
+                .classList.remove("hidden");
+
+            showAdmin();
+
+        }else{
+            alert("❌ Username/password admin salah!");
+        }
+    }
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout(){
+
+    document.getElementById("customerPage")
+        .classList.add("hidden");
+
+    document.getElementById("adminPage")
+        .classList.add("hidden");
+
+    document.getElementById("loginPage")
+        .classList.remove("hidden");
+
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+}
+
+
+/* =====================================================
+   CUSTOMER - PRODUK
+===================================================== */
+
+function showCustomer(){
+
+    const list =
+        document.getElementById("productList");
+
+    list.innerHTML="";
+
+    products.forEach(product => {
+
+        list.innerHTML += `
+
+        <div class="product-card">
+
+            <!-- FOTO PRODUK -->
+            <img src="${product.image}"
+                 alt="${product.name}">
+
+            <!-- VIDEO PRODUK -->
+            <video controls preload="metadata">
+
+                <source src="${product.video}"
+                        type="video/mp4">
+
+                Browser kamu tidak mendukung video.
+
+            </video>
+
+            <div class="product-info">
+
+                <h3>${product.name}</h3>
+
+                <div class="price">
+                    Rp ${formatRupiah(product.price)}
+                </div>
+
+                <button class="btn"
+                        onclick="addToCart(${product.id})">
+
+                    🛒 Tambah ke Keranjang
+
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    updateCartCount();
+}
+
+
+/* =====================================================
+   FORMAT RUPIAH
+===================================================== */
+
+function formatRupiah(number){
+
+    return new Intl.NumberFormat("id-ID")
+        .format(number);
+
+}
+
+
+/* =====================================================
+   KERANJANG
+===================================================== */
+
+function addToCart(id){
+
+    const product =
+        products.find(p => p.id === id);
+
+    const existing =
+        cart.find(item => item.id === id);
+
+    if(existing){
+
+        existing.qty++;
+
+    }else{
+
+        cart.push({
+            ...product,
+            qty:1
+        });
+
+    }
+
+    updateCartCount();
+
+    alert("💗 Produk berhasil masuk keranjang!");
+
+}
+
+
+function updateCartCount(){
+
+    let total = 0;
+
+    cart.forEach(item => {
+        total += item.qty;
+    });
+
+    document.getElementById("cartCount")
+        .textContent = total;
+}
+
+
+/* =====================================================
+   TAMPILKAN KERANJANG
+===================================================== */
+
+function showCart(){
+
+    const content =
+        document.getElementById("customerContent");
+
+    if(cart.length === 0){
+
+        content.innerHTML = `
+
+            <div class="cart-box">
+
+                <h2>🛒 Keranjang</h2>
+
+                <p style="margin-top:20px">
+                    Keranjang masih kosong 💕
+                </p>
+
+                <button class="btn"
+                        style="margin-top:20px"
+                        onclick="showCustomer()">
+
+                    ← Kembali Belanja
+
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+    let html = `
+
+        <div class="cart-box">
+
+        <h2>🛒 Keranjang Belanja</h2>
+
+    `;
+
+    let total = 0;
+
+    cart.forEach((item,index) => {
+
+        const subtotal =
+            item.price * item.qty;
+
+        total += subtotal;
+
+        html += `
+
+            <div class="cart-item">
+
+                <div>
+
+                    <b>${item.name}</b>
+
+                    <p>
+                        Rp ${formatRupiah(item.price)}
+                    </p>
+
+                </div>
+
+                <div class="qty">
+
+                    <button onclick="changeQty(${index},-1)">
+                        −
+                    </button>
+
+                    <b style="margin:0 10px">
+                        ${item.qty}
+                    </b>
+
+                    <button onclick="changeQty(${index},1)">
+                        +
+                    </button>
+
+                </div>
+
+                <b>
+                    Rp ${formatRupiah(subtotal)}
+                </b>
+
+            </div>
+
+        `;
+
+    });
+
+    html += `
+
+        <div class="total">
+            Total: Rp ${formatRupiah(total)}
+        </div>
+
+        <div class="payment-box">
+
+            <h3>💳 Pilih Pembayaran</h3>
+
+            <label>
+                <input type="radio"
+                       name="payment"
+                       value="Transfer">
+                🏦 Transfer Bank
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="payment"
+                       value="QRIS">
+                📱 QRIS
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="payment"
+                       value="COD">
+                📦 COD
+            </label>
+
+        </div>
+
+        <button class="btn"
+                style="margin-top:15px"
+                onclick="checkout()">
+
+            ✅ Checkout
+
+        </button>
+
+        <button class="btn"
+                style="margin-top:10px;background:#777"
+                onclick="showCustomer()">
+
+            ← Kembali Belanja
+
+        </button>
+
+        </div>
+
+    `;
+
+    content.innerHTML = html;
+}
+
+
+/* =====================================================
+   UBAH JUMLAH
+===================================================== */
+
+function changeQty(index,change){
+
+    cart[index].qty += change;
+
+    if(cart[index].qty <= 0){
+
+        cart.splice(index,1);
+
+    }
+
+    updateCartCount();
+    showCart();
+
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function checkout(){
+
+    if(cart.length === 0){
+        alert("Keranjang kosong!");
+        return;
+    }
+
+    const payment =
+        document.querySelector(
+            'input[name="payment"]:checked'
+        );
+
+    if(!payment){
+
+        alert("⚠️ Silakan pilih metode pembayaran!");
+        return;
+
+    }
+
+    alert(
+        "🎉 Checkout berhasil!\n\n" +
+        "Pembayaran: " +
+        payment.value +
+        "\n\nTerima kasih sudah berbelanja di GemasElectro 💗"
+    );
+
+    cart = [];
+
+    updateCartCount();
+
+    showCustomer();
+
+}
+
+
+/* =====================================================
+   ADMIN
+===================================================== */
+
+function showAdmin(){
+
+    const list =
+        document.getElementById("adminProductList");
+
+    list.innerHTML="";
+
+    products.forEach(product => {
+
+        list.innerHTML += `
+
+            <div class="admin-product">
+
+                <div>
+
+                    <b>${product.name}</b>
+
+                    <br>
+
+                    Rp ${formatRupiah(product.price)}
+
+                </div>
+
+                <button class="delete-btn"
+                        onclick="deleteProduct(${product.id})">
+
+                    🗑 Hapus
+
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   TAMBAH PRODUK ADMIN
+===================================================== */
+
+function addProduct(){
+
+    const name =
+        document.getElementById("newName").value.trim();
+
+    const price =
+        Number(document.getElementById("newPrice").value);
+
+    const image =
+        document.getElementById("newImage").value.trim();
+
+    const video =
+        document.getElementById("newVideo").value.trim();
+
+
+    if(
+        name === "" ||
+        !price ||
+        image === "" ||
+        video === ""
+    ){
+
+        alert(
+            "⚠️ Semua data produk harus diisi!"
+        );
+
+        return;
+
+    }
+
+
+    products.push({
+
+        id:Date.now(),
+
+        name:name,
+
+        price:price,
+
+        image:image,
+
+        video:video
+
+    });
+
+
+    document.getElementById("newName").value="";
+    document.getElementById("newPrice").value="";
+    document.getElementById("newImage").value="";
+    document.getElementById("newVideo").value="";
+
+
+    showAdmin();
+
+    alert("✅ Produk berhasil ditambahkan!");
+
+}
+
+
+/* =====================================================
+   HAPUS PRODUK
+===================================================== */
+
+function deleteProduct(id){
+
+    const yakin =
+        confirm("Yakin ingin menghapus produk ini?");
+
+    if(!yakin) return;
+
+    products =
+        products.filter(product => product.id !== id);
+
+    showAdmin();
+
+}
+
+</script>
+
+</body>
+</html>
